@@ -1,0 +1,24 @@
+# project-content/azure-operations/inventories/azure_dynamic_inventory.yml
+---
+plugin: azure_rm
+include_vm_resource_groups:
+  - "*"
+keyed_groups:
+  - key: tags
+    prefix: tag
+    separator: ""
+  - key: location
+    prefix: azure_location
+  - key: resource_group
+    prefix: azure_rg
+  - key: os_type
+    prefix: os
+hostnames:
+  - private_ipv4_addresses[0]
+compose:
+  ansible_host: private_ipv4_addresses[0]
+  ansible_user: "azureuser"
+  cloud_provider: "azure"
+  cloud_region: "{{ location }}"
+  resource_id: "{{ id }}"
+  provisioning_state: "{{ provisioning_state }}"
